@@ -93,7 +93,7 @@ export function ContactCTA() {
                 </p>
                 <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-zinc-400">
                   Envoyez vos dimensions ou une photo de votre façade sur
-                  WhatsApp : notre atelier vous répond avec une simulation et
+                  WhatsApp : notre agence vous répond avec une simulation et
                   un devis gratuit, sans engagement.
                 </p>
 

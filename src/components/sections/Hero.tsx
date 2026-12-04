@@ -55,7 +55,7 @@ export function Hero() {
       <div className="pointer-events-none absolute right-1/4 top-1/3 h-80 w-80 rounded-full bg-ink-magenta/10 blur-3xl" />
       <div className="pointer-events-none absolute -left-32 bottom-10 h-96 w-96 rounded-full bg-ink-yellow/15 blur-3xl" />
 
-      <div className="relative mx-auto grid max-w-7xl gap-12 px-4 pb-14 pt-10 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-10 lg:px-6 lg:pb-16 lg:pt-12">
+      <div className="relative mx-auto grid max-w-7xl gap-10 px-4 pb-12 pt-7 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-10 lg:px-6 lg:pb-16 lg:pt-12">
         <div>
           {/* Titre principal (h1) : mots-clés + ville, puis le slogan */}
           <h1>
@@ -67,16 +67,20 @@ export function Hero() {
               Impression &amp; signalétique professionnelle · {SITE.address.city}, {SITE.address.region}
             </span>
             <span
-              className="rise-in mt-5 block text-balance font-[family-name:var(--font-outfit)] text-[2.6rem] font-extrabold leading-[1.05] tracking-tight text-zinc-950 sm:text-6xl lg:text-[3.05rem] xl:text-[3.45rem]"
+              className="rise-in mt-4 block font-[family-name:var(--font-outfit)] text-[clamp(1.55rem,7.2vw,2.6rem)] font-extrabold leading-[1.12] tracking-tight text-zinc-950 sm:mt-5 sm:text-5xl sm:leading-[1.08] lg:text-[2.75rem] xl:text-[3.2rem]"
               style={delay(1)}
             >
-              Donnez de la <Hl italic={false}>visibilité</Hl>
-              <br className="hidden sm:block" /> à votre activité.
+              {/* Deux lignes sur tous les écrans */}
+              <span className="whitespace-nowrap">
+                Donnez de la <Hl italic={false}>visibilité</Hl>
+              </span>
+              <br />
+              <span className="whitespace-nowrap">à vos projets et idées.</span>
             </span>
           </h1>
 
           <p
-            className="rise-in mt-6 max-w-xl text-pretty text-base leading-relaxed text-zinc-600 sm:text-lg"
+            className="rise-in mt-4 max-w-xl text-pretty text-[15px] leading-relaxed text-zinc-600 sm:mt-6 sm:text-lg"
             style={delay(2)}
           >
             Nous concevons, fabriquons et posons vos supports de
@@ -84,20 +88,26 @@ export function Hero() {
             format, PLV et objets publicitaires.
           </p>
 
-          <div className="rise-in mt-8 flex flex-wrap items-center gap-3" style={delay(3)}>
-            <Button href="/devis" className="!px-6 !py-3.5">
-              <Send className="h-4 w-4" />
-              Demander un devis gratuit
+          {/* Les deux boutons restent côte à côte, même sur mobile */}
+          <div className="rise-in mt-6 grid grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:items-center sm:gap-3" style={delay(3)}>
+            <Button href="/devis" className="!gap-1.5 !px-3 !py-3 sm:!gap-2 sm:!px-6 sm:!py-3.5">
+              <Send className="h-4 w-4 shrink-0" />
+              <span className="sm:hidden">Devis gratuit</span>
+              <span className="hidden sm:inline">Demander un devis gratuit</span>
             </Button>
-            <Button href="/realisations" variant="ghost" className="!px-6 !py-3.5">
-              <ImageIcon className="h-4 w-4" />
-              Voir nos réalisations
-              <ArrowRight className="h-4 w-4" />
+            <Button href="/realisations" variant="ghost" className="!gap-1.5 !px-3 !py-3 sm:!gap-2 sm:!px-6 sm:!py-3.5">
+              <ImageIcon className="h-4 w-4 shrink-0" />
+              <span className="sm:hidden">Réalisations</span>
+              <span className="hidden sm:inline">Voir nos réalisations</span>
+              <ArrowRight className="hidden h-4 w-4 sm:block" />
             </Button>
           </div>
+          <p className="rise-in mt-3 text-xs text-zinc-500" style={delay(3)}>
+            Sans engagement · Simulation avant fabrication
+          </p>
 
           <ul
-            className="rise-in mt-10 grid max-w-xl grid-cols-2 gap-y-6 sm:grid-cols-4 sm:divide-x sm:divide-zinc-200"
+            className="rise-in mt-7 grid max-w-xl grid-cols-2 gap-y-5 sm:mt-10 sm:grid-cols-4 sm:divide-x sm:divide-zinc-200"
             style={delay(4)}
           >
             {PROMISES.map(({ icon: Icon, title, sub, tile }) => (
@@ -121,7 +131,7 @@ export function Hero() {
           <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-ink-navy shadow-[0_35px_80px_-35px_rgba(9,9,11,0.6)] sm:aspect-[16/11] lg:aspect-square lg:rounded-[2.5rem] lg:rounded-tl-[7rem]">
             <Image
               src="/hero-logo-3d.jpg"
-              alt="Logo SK Design en 3D, atelier d'impression et de publicité à Sayada"
+              alt="Logo SK Design en 3D, agence d'impression et de publicité à Sayada"
               fill
               preload
               sizes="(max-width: 1024px) 100vw, 40vw"

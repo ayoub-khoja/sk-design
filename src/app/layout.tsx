@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     template: "%s | SK Design – Impression & Publicité",
   },
   description:
-    "SK Design, atelier d'impression et de publicité à Sayada (Monastir) depuis 2013 : enseignes lumineuses LED, habillage de vitrines, impression grand format, PLV, plaques et objets publicitaires. Fabrication et pose partout en Tunisie, devis gratuit.",
+    "SK Design, agence d'impression et de publicité à Sayada (Monastir) depuis 2013 : enseignes lumineuses LED, habillage de vitrines, impression grand format, PLV, plaques et objets publicitaires. Fabrication et pose partout en Tunisie, devis gratuit.",
   applicationName: "SK Design",
   category: "Impression et publicité",
   alternates: {
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     siteName: "SK Design – Impression & Publicité",
     title: "SK Design : imprimerie et enseignes lumineuses à Sayada, Monastir",
     description:
-      "Enseignes LED, vitrines, impression grand format, PLV et objets publicitaires. Atelier à Sayada depuis 2013, pose dans toute la Tunisie.",
+      "Enseignes LED, vitrines, impression grand format, PLV et objets publicitaires. Agence à Sayada depuis 2013, pose dans toute la Tunisie.",
     locale: "fr_TN",
     type: "website",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "SK Design, impression et publicité à Sayada" }],

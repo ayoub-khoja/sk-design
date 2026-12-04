@@ -54,7 +54,7 @@ export const WHY_FEATURES = [
   {
     title: "Conseil & Suivi Direct",
     description:
-      "Échange WhatsApp avec l'atelier. Suivi de commande et photos d'avancement en temps réel.",
+      "Échange WhatsApp avec l'agence. Suivi de commande et photos d'avancement en temps réel.",
     icon: "user" as const,
   },
 ] as const;
