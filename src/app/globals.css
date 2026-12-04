@@ -107,7 +107,17 @@ body {
 .fade-rise-in {
   animation: fade-rise-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+/* Sceau « depuis 2013 » qui tourne lentement */
+@keyframes seal-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.seal-spin {
+  animation: seal-spin 18s linear infinite;
+}
 @media (prefers-reduced-motion: reduce) {
+  .seal-spin,
   .rise-in,
   .fade-rise-in {
     animation: none;

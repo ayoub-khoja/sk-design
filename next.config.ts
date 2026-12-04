@@ -5,6 +5,11 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.resolve(process.cwd()),
   },
+  // Badge « N » de développement en haut à gauche : en bas, il cachait les
+  // boutons flottants (WhatsApp à gauche, haut de page à droite).
+  devIndicators: {
+    position: "top-left",
+  },
   // L'ancienne page Services a été fusionnée dans Réalisations.
   async redirects() {
     return [{ source: "/services", destination: "/realisations", permanent: true }];

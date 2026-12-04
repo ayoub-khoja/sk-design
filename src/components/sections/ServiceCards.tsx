@@ -21,13 +21,13 @@ export function ServiceCards() {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <AnimateIn>
             <SectionHeading
-              eyebrow="Nos métiers"
+              eyebrow="Savoir-faire · Créations · Projets"
               title={
                 <>
-                  Ce que nous <Hl>fabriquons</Hl> pour vous.
+                  Ce que nous <Hl>créons</Hl> pour vous.
                 </>
               }
-              lede="Quatre spécialités, un même niveau d'exigence. Cliquez sur une photo pour la voir en grand."
+              lede="Nos savoir-faire, nos créations, nos projets : quatre spécialités, un même niveau d'exigence. Cliquez sur une photo pour la voir en grand."
             />
           </AnimateIn>
           <AnimateIn delay={0.1}>
@@ -64,12 +64,13 @@ export function ServiceCards() {
                     ))}
                   </div>
 
-                  <div className="flex flex-1 flex-col p-6 sm:p-7">
-                    <p className={cn("inline-flex w-fit items-center rounded-full px-2.5 py-0.5 text-xs font-bold tabular-nums", accent.soft, accent.text)}>0{index + 1}</p>
-                    <h3 className="mt-2 font-[family-name:var(--font-outfit)] text-2xl font-extrabold tracking-tight text-zinc-950">
-                      {card.title}
+                  <div className="flex flex-1 flex-col p-5 sm:p-7">
+                    {/* Numéro et titre sur la même ligne */}
+                    <h3 className="flex items-baseline gap-2.5 font-[family-name:var(--font-outfit)] text-xl font-extrabold leading-snug tracking-tight text-zinc-950 sm:text-2xl">
+                      <span className={cn("shrink-0 tabular-nums", accent.text)}>0{index + 1}</span>
+                      <span>{card.title}</span>
                     </h3>
-                    <p className="mt-3 flex-1 text-[15px] leading-relaxed text-zinc-600">
+                    <p className="mt-2 flex-1 text-[15px] leading-relaxed text-zinc-600">
                       {card.description}
                     </p>
 

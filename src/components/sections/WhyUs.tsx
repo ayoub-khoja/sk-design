@@ -37,10 +37,25 @@ export function WhyUs() {
               sizes="(max-width: 1024px) 90vw, 40vw"
               className="object-cover"
             />
-            <div className="absolute left-4 top-4 flex h-24 w-24 rotate-2 flex-col items-center justify-center rounded-full bg-brand-600 text-center text-white shadow-xl ring-4 ring-white/80">
-              <span className="text-[10px] font-bold uppercase tracking-[0.14em]">Depuis</span>
-              <span className="font-[family-name:var(--font-outfit)] text-2xl font-extrabold leading-none">
-                {SITE.foundedYear}
+            {/* Sceau tournant : texte en cercle autour du logo */}
+            <div className="absolute left-4 top-4 h-28 w-28 rounded-full bg-white/95 shadow-xl backdrop-blur sm:h-32 sm:w-32">
+              <svg
+                viewBox="0 0 120 120"
+                className="seal-spin absolute inset-0 h-full w-full"
+                role="img"
+                aria-label={`SK Design, ${years} ans de savoir-faire depuis ${SITE.foundedYear}`}
+              >
+                <defs>
+                  <path id="seal-ring" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" />
+                </defs>
+                <text className="fill-zinc-900 text-[9.5px] font-bold uppercase">
+                  <textPath href="#seal-ring" textLength={286} lengthAdjust="spacing">
+                    {`depuis ${SITE.foundedYear} • ${years} ans de savoir-faire • `}
+                  </textPath>
+                </text>
+              </svg>
+              <span aria-hidden className="absolute inset-[26%] overflow-hidden rounded-full ring-2 ring-brand-600/80">
+                <Image src={SITE.logo} alt="" fill sizes="64px" className="object-cover" />
               </span>
             </div>
             <div className="absolute inset-x-4 bottom-4 flex items-start gap-3 rounded-2xl bg-zinc-950/85 p-4 text-white backdrop-blur">
@@ -69,16 +84,16 @@ export function WhyUs() {
                 </>
               }
               underline
-              lede={`Depuis ${SITE.foundedYear}, notre atelier de Sayada conçoit, imprime et pose enseignes, vitrines et supports publicitaires pour les commerces et entreprises de toute la Tunisie : production 100 % atelier, contrôle qualité à chaque étape et suivi direct avec l'équipe qui fabrique votre projet.`}
+              lede={`Depuis ${SITE.foundedYear}, notre agence de Sayada conçoit, imprime et pose enseignes, vitrines et supports publicitaires pour les commerces et entreprises de toute la Tunisie : production dans nos propres ateliers, contrôle qualité à chaque étape et suivi direct avec l'équipe qui fabrique votre projet.`}
             />
           </AnimateIn>
 
           <AnimateIn delay={0.05}>
             <dl className="mt-8 grid grid-cols-3 divide-x divide-zinc-200 rounded-2xl bg-white py-4 shadow-[0_20px_50px_-35px_rgba(9,9,11,0.35)] ring-1 ring-zinc-100">
               {[
-                { value: String(SITE.foundedYear), label: "Création de l'atelier" },
+                { value: String(SITE.foundedYear), label: "Création de l'agence" },
                 { value: `${years} ans`, label: "d'expérience" },
-                { value: "100 %", label: "fabriqué en atelier" },
+                { value: "100 %", label: "réalisé en interne" },
               ].map((stat) => (
                 <div key={stat.label} className="flex flex-col-reverse items-center px-2 text-center">
                   <dt className="mt-1 text-xs leading-tight text-zinc-600 sm:text-sm">{stat.label}</dt>

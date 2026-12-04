@@ -57,8 +57,8 @@ export function OpenStatus({ className }: { className?: string }) {
         {open === null
           ? `Lun – Sam · ${from} – ${to}`
           : open
-            ? `Atelier ouvert · jusqu'à ${to}`
-            : `Atelier fermé · Lun – Sam ${from} – ${to}`}
+            ? `Agence ouverte · jusqu'à ${to}`
+            : `Agence fermée · Lun – Sam ${from} – ${to}`}
       </span>
     </span>
   );

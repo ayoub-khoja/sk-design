@@ -1,6 +1,7 @@
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat";
 import { BackToTop } from "@/components/ui/BackToTop";
 import { InkRibbon } from "@/components/ui/InkRibbon";
 import { SITE, SOCIAL_LINKS } from "@/constants/site";
@@ -13,8 +14,8 @@ const businessJsonLd = {
   name: "SK Design",
   alternateName: "SK Design Impression & Pub",
   description:
-    "Atelier d'impression numérique et de publicité à Sayada (Monastir) : enseignes lumineuses LED, habillage de vitrines, impression grand format, PLV, plaques et objets publicitaires.",
-  slogan: "Donnez de la visibilité à votre activité.",
+    "Agence d'impression numérique et de publicité à Sayada (Monastir) : enseignes lumineuses LED, habillage de vitrines, impression grand format, PLV, plaques et objets publicitaires.",
+  slogan: "Donnez de la visibilité à vos projets et idées.",
   foundingDate: String(SITE.foundedYear),
   knowsAbout: [
     "Enseignes lumineuses LED",
@@ -74,6 +75,7 @@ export default async function SiteLayout({
       <main className="flex-1">{children}</main>
       <Footer />
       <BackToTop />
+      <WhatsAppFloat />
     </>
   );
 }

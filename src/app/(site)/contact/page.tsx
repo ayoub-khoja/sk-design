@@ -9,7 +9,7 @@ import { SITE } from "@/constants/site";
 export const metadata: Metadata = {
   title: "Contact : imprimerie et enseignes à Sayada, Monastir",
   description:
-    "Contactez SK Design, atelier d'impression et de publicité à Sayada (Monastir) : téléphone, WhatsApp, email, horaires et plan d'accès. Enseignes LED, vitrines, impression grand format partout en Tunisie.",
+    "Contactez SK Design, agence d'impression et de publicité à Sayada (Monastir) : téléphone, WhatsApp, email, horaires et plan d'accès. Enseignes LED, vitrines, impression grand format partout en Tunisie.",
   alternates: { canonical: "/contact" },
   openGraph: {
     title: "Contact | SK Design, impression & publicité à Sayada",
@@ -22,12 +22,12 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow={`Contact · ${SITE.address.city}, ${SITE.address.region}`}
-        title="Contactez votre atelier"
+        title="Contactez votre agence"
         highlight="SK Design"
       >
         <p>
           Une question, un projet d&apos;enseigne ou d&apos;impression ?
-          Appelez-nous, écrivez-nous sur WhatsApp ou passez à l&apos;atelier
+          Appelez-nous, écrivez-nous sur WhatsApp ou passez à l&apos;agence
           de {SITE.address.city}.{" "}
           <Link
             href="/devis"

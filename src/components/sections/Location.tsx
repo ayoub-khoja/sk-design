@@ -29,7 +29,7 @@ export function Location() {
             eyebrow="Nous trouver"
             title={
               <>
-                Notre atelier à <Hl>{a.city}</Hl>
+                Notre agence à <Hl>{a.city}</Hl>
               </>
             }
           />
@@ -46,7 +46,7 @@ export function Location() {
                 <motion.iframe
                   key="map"
                   src={embedUrl}
-                  title={`Carte Google Maps : atelier SK Design à ${a.city}`}
+                  title={`Carte Google Maps : agence SK Design à ${a.city}`}
                   className="absolute inset-0 h-full w-full border-0"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
