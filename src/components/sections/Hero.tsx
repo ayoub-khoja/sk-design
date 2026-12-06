@@ -1,10 +1,8 @@
-import Image from "next/image";
-import Link from "next/link";
 import { ArrowRight, Cog, Image as ImageIcon, MapPin, Send, ShieldCheck, Zap } from "lucide-react";
 import { Hl } from "@/components/ui/Highlight";
 import { InkSwoosh } from "@/components/ui/InkSwoosh";
 import { Button } from "@/components/ui/Button";
-import { PHOTOS } from "@/constants/photos";
+import { HeroVideo } from "@/components/sections/HeroVideo";
 import { SITE } from "@/constants/site";
 import { cn } from "@/lib/utils";
 
@@ -15,38 +13,10 @@ const PROMISES = [
   { icon: MapPin, title: "Pose", sub: "dans toute la Tunisie", tile: "bg-ink-magenta/10 text-[#b81d68]" },
 ];
 
-/** Vignettes de métiers à droite du visuel : vraies photos de réalisations. */
-const SHOWCASE = [
-  {
-    src: PHOTOS.caissonCremerie,
-    alt: "Enseigne lumineuse LED ronde (caisson lumineux) réalisée pour une crèmerie",
-    label: "Enseignes lumineuses",
-    edge: "border-ink-cyan",
-  },
-  {
-    src: PHOTOS.vitrineRentDrive,
-    alt: "Habillage de vitrine en vinyle imprimé pour une agence de location de voitures",
-    label: "Habillage vitrine",
-    edge: "border-ink-magenta",
-  },
-  {
-    src: PHOTOS.panneauEurocar,
-    alt: "Panneau publicitaire en impression grand format pour Eurocar à Sayada",
-    label: "Impression grand format",
-    edge: "border-ink-yellow",
-  },
-  {
-    src: PHOTOS.porteCleExpress,
-    alt: "Porte-clés publicitaire personnalisé, objet gravé par SK Design",
-    label: "Objets personnalisés",
-    edge: "border-brand-600",
-  },
-];
-
 /** Délai d'animation CSS (le contenu reste visible pendant l'animation). */
 const delay = (i: number) => ({ animationDelay: `${i * 70}ms` });
 
-/** Composant serveur : aucun JavaScript envoyé au navigateur pour le hero. */
+/** Composant serveur ; seule la vidéo (HeroVideo) est un composant client. */
 export function Hero() {
   return (
     <section id="accueil" className="relative overflow-hidden bg-[#fbf9f9]">
@@ -124,56 +94,13 @@ export function Hero() {
           </ul>
         </div>
 
-        {/* Visuel : logo SK Design + vignettes de vraies réalisations */}
-        <div className="rise-in relative lg:pr-36 xl:pr-40" style={delay(2)}>
-          <InkSwoosh className="-bottom-16 -left-24 h-48 w-[125%] opacity-90" />
-
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-ink-navy shadow-[0_35px_80px_-35px_rgba(9,9,11,0.6)] sm:aspect-[16/11] lg:aspect-square lg:rounded-[2.5rem] lg:rounded-tl-[7rem]">
-            <Image
-              src="/hero-logo-3d.jpg"
-              alt="Logo SK Design en 3D, agence d'impression et de publicité à Sayada"
-              fill
-              preload
-              sizes="(max-width: 1024px) 100vw, 40vw"
-              className="object-cover"
-            />
-            <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
-            <div aria-hidden className="absolute bottom-5 left-6 text-white sm:bottom-7 sm:left-8">
-              <p className="font-[family-name:var(--font-outfit)] text-3xl font-extrabold leading-none tracking-tight sm:text-4xl">
-                SK DESIGN
-              </p>
-              <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.35em] text-white/85">
-                Impression &amp; Pub
-              </p>
-            </div>
+        {/* Visuel : vidéo de présentation SK Design (format 4:5) */}
+        <div className="rise-in relative mx-auto w-full max-w-sm sm:max-w-md lg:max-w-[25rem] xl:max-w-[27rem]" style={delay(2)}>
+          <InkSwoosh className="-bottom-12 -left-28 h-44 w-[150%] opacity-90" />
+          <div aria-hidden className="absolute -right-3 -top-3 h-full w-full rotate-3 rounded-[2rem] bg-gradient-to-br from-brand-600 to-ink-magenta opacity-90" />
+          <div className="relative overflow-hidden rounded-[2rem] shadow-[0_35px_80px_-35px_rgba(9,9,11,0.6)] ring-4 ring-white">
+            <HeroVideo />
           </div>
-
-          <ul className="mt-4 grid grid-cols-2 gap-3 lg:absolute lg:right-0 lg:top-1/2 lg:mt-0 lg:w-56 lg:-translate-y-1/2 lg:grid-cols-1 xl:w-60">
-            {SHOWCASE.map((item, i) => (
-              <li key={item.label} className="fade-rise-in" style={{ animationDelay: `${350 + i * 100}ms` }}>
-                <Link
-                  href="/realisations"
-                  className={cn(
-                    "group flex items-center gap-3 rounded-2xl border-r-4 bg-white/95 p-2 pr-3 shadow-[0_18px_40px_-18px_rgba(9,9,11,0.45)] ring-1 ring-zinc-900/5 backdrop-blur transition duration-300 hover:-translate-x-1 lg:p-2.5",
-                    item.edge,
-                  )}
-                >
-                  <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-zinc-100 lg:h-16 lg:w-16">
-                    <Image
-                      src={item.src}
-                      alt={item.alt}
-                      fill
-                      sizes="64px"
-                      className="object-cover transition duration-500 group-hover:scale-110"
-                    />
-                  </span>
-                  <span className="text-[13px] font-bold leading-tight text-zinc-900 lg:text-sm">
-                    {item.label}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </section>
