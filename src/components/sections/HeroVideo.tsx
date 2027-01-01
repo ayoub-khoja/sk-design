@@ -3,9 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 
-const VIDEO_SRC = "/videos/skdesign-video.mp4";
-const POSTER_SRC = "/videos/skdesign-video-poster.webp";
-
 /**
  * Vidéo de présentation à côté du titre (format 4:5, sans son).
  * - L'affiche (poster) s'affiche tout de suite ; la vidéo (≈ 10 Mo) ne se
@@ -14,7 +11,16 @@ const POSTER_SRC = "/videos/skdesign-video-poster.webp";
  * - Pas de lecture auto si « réduire les animations » ou « économie de
  *   données » est activé : le visiteur lance la vidéo avec le bouton.
  */
-export function HeroVideo() {
+export function HeroVideo({
+  src: videoSrc,
+  poster,
+  label,
+}: {
+  src: string;
+  /** Image affichée avant la lecture (vide = premier plan de la vidéo) */
+  poster: string;
+  label: string;
+}) {
   const ref = useRef<HTMLVideoElement>(null);
   const [src, setSrc] = useState<string | undefined>();
   const [playing, setPlaying] = useState(false);
@@ -29,14 +35,14 @@ export function HeroVideo() {
       wantsPlay.current = false;
       return;
     }
-    const start = () => setSrc(VIDEO_SRC);
+    const start = () => setSrc(videoSrc);
     if (document.readyState === "complete") {
       start();
       return;
     }
     window.addEventListener("load", start, { once: true });
     return () => window.removeEventListener("load", start);
-  }, []);
+  }, [videoSrc]);
 
   // Pause quand la vidéo sort de l'écran, reprise quand elle revient.
   useEffect(() => {
@@ -55,7 +61,7 @@ export function HeroVideo() {
     if (!video) return;
     if (!src) {
       wantsPlay.current = true;
-      setSrc(VIDEO_SRC);
+      setSrc(videoSrc);
       return;
     }
     if (video.paused) {
@@ -72,13 +78,13 @@ export function HeroVideo() {
       <video
         ref={ref}
         src={src}
-        poster={POSTER_SRC}
+        poster={poster || undefined}
         muted
         loop
         playsInline
         autoPlay={Boolean(src)}
         preload="none"
-        aria-label="Vidéo de présentation SK Design : nos réalisations en enseignes, vitrines et impression, et nos coordonnées"
+        aria-label={label}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         className="block aspect-[4/5] w-full bg-[#090a12] object-cover"

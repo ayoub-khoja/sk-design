@@ -4,6 +4,7 @@ import { InkSwoosh } from "@/components/ui/InkSwoosh";
 import { Button } from "@/components/ui/Button";
 import { HeroVideo } from "@/components/sections/HeroVideo";
 import { SITE } from "@/constants/site";
+import { getHeroVideo } from "@/lib/data/content";
 import { cn } from "@/lib/utils";
 
 const PROMISES = [
@@ -17,7 +18,10 @@ const PROMISES = [
 const delay = (i: number) => ({ animationDelay: `${i * 70}ms` });
 
 /** Composant serveur ; seule la vidéo (HeroVideo) est un composant client. */
-export function Hero() {
+export async function Hero() {
+  // Vidéo choisie dans l'admin (Vidéo d'accueil), sinon la vidéo d'origine.
+  const video = await getHeroVideo();
+
   return (
     <section id="accueil" className="relative overflow-hidden bg-[#fbf9f9]">
       {/* Halos aux couleurs d'encre du logo */}
@@ -99,7 +103,7 @@ export function Hero() {
           <InkSwoosh className="-bottom-12 -left-28 h-44 w-[150%] opacity-90" />
           <div aria-hidden className="absolute -right-3 -top-3 h-full w-full rotate-3 rounded-[2rem] bg-gradient-to-br from-brand-600 to-ink-magenta opacity-90" />
           <div className="relative overflow-hidden rounded-[2rem] shadow-[0_35px_80px_-35px_rgba(9,9,11,0.6)] ring-4 ring-white">
-            <HeroVideo />
+            <HeroVideo src={video.src} poster={video.poster} label={video.label} />
           </div>
         </div>
       </div>

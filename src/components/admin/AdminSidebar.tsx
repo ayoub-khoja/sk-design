@@ -6,10 +6,14 @@ import { usePathname } from "next/navigation";
 import {
   ExternalLink,
   FileText,
+  Film,
   FolderTree,
+  Handshake,
   Images,
   LayoutDashboard,
   LogOut,
+  QrCode,
+  Star,
   UserCog,
 } from "lucide-react";
 import { logout } from "@/app/admin/auth-actions";
@@ -21,6 +25,10 @@ const LINKS = [
   { href: "/admin/realisations", label: "Réalisations", icon: Images },
   { href: "/admin/categories", label: "Catégories", icon: FolderTree },
   { href: "/admin/devis", label: "Demandes de devis", icon: FileText },
+  { href: "/admin/video", label: "Vidéo d'accueil", icon: Film },
+  { href: "/admin/partenaires", label: "Partenaires", icon: Handshake },
+  { href: "/admin/avis", label: "Avis clients", icon: Star },
+  { href: "/admin/qr", label: "Codes QR", icon: QrCode },
   { href: "/admin/compte", label: "Mon compte", icon: UserCog },
 ] as const;
 
@@ -72,7 +80,7 @@ export function AdminSidebar({ email, newQuotes = 0 }: { email: string; newQuote
           );
         })}
         <Link
-          href="/realisations"
+          href="/"
           target="_blank"
           className="flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100"
         >

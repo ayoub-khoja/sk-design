@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
   devIndicators: {
     position: "top-left",
   },
+  // Développement seulement : tester depuis un téléphone sur le même Wi-Fi
+  // (codes QR avec QR_BASE_URL=http://192.168.1.21:3000).
+  allowedDevOrigins: ["192.168.1.21"],
   // L'ancienne page Services a été fusionnée dans Réalisations.
   async redirects() {
     return [{ source: "/services", destination: "/realisations", permanent: true }];
