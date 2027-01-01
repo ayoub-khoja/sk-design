@@ -1,5 +1,16 @@
 import "server-only";
+import { ObjectId } from "mongodb";
+import { publicImageUrl } from "@/lib/db/config";
 import { toObjectId, type QuoteStatus } from "@/lib/db/mongo";
+import { DEFAULT_QR_STYLE, type QrStyle } from "@/lib/qr/render";
+import {
+  DEFAULT_VIDEO,
+  ensureSeeded,
+  toPartnerLogo,
+  toReview,
+  type PartnerLogo,
+  type Review,
+} from "./content";
 import { requireAdmin } from "./auth";
 import {
   CATEGORY_SORT,
@@ -94,4 +105,92 @@ export async function listQuotes(status?: QuoteStatus) {
 export async function countNewQuotes() {
   const { db } = await requireAdmin();
   return db.quotes.countDocuments({ status: "nouveau" });
+}
+
+// ─── Contenus de l'accueil : partenaires, avis, vidéo ────────────────────
+
+export type AdminPartner = PartnerLogo & { isVisible: boolean; sortOrder: number };
+export type AdminReview = Review & { isVisible: boolean; sortOrder: number };
+
+const CONTENT_SORT = { sortOrder: 1, createdAt: 1 } as const;
+
+export async function listPartners(): Promise<AdminPartner[]> {
+  const { db } = await requireAdmin();
+  await ensureSeeded(db, "partners");
+  const docs = await db.partners.find().sort(CONTENT_SORT).toArray();
+  return docs.map((d) => ({ ...toPartnerLogo(d), isVisible: d.isVisible, sortOrder: d.sortOrder }));
+}
+
+export async function listReviews(): Promise<AdminReview[]> {
+  const { db } = await requireAdmin();
+  await ensureSeeded(db, "reviews");
+  const docs = await db.reviews.find().sort(CONTENT_SORT).toArray();
+  return docs.map((d) => ({ ...toReview(d), isVisible: d.isVisible, sortOrder: d.sortOrder }));
+}
+
+export async function getVideoSetting() {
+  const { db } = await requireAdmin();
+  const doc = await db.settings.findOne({ _id: "heroVideo" });
+  if (!doc?.videoFileId) return { ...DEFAULT_VIDEO, name: "", size: 0, updatedAt: "" };
+  return {
+    src: publicImageUrl(doc.videoFileId.toHexString()),
+    poster: doc.posterFileId ? publicImageUrl(doc.posterFileId.toHexString()) : "",
+    label: doc.label || DEFAULT_VIDEO.label,
+    custom: true,
+    name: doc.videoName ?? "",
+    size: doc.videoSize ?? 0,
+    updatedAt: doc.updatedAt.toISOString(),
+  };
+}
+
+// ─── Codes QR ───────────────────────────────────────────────────────────
+
+export type AdminQr = {
+  id: string;
+  code: string;
+  label: string;
+  target: string;
+  isActive: boolean;
+  style: QrStyle;
+  scans: number;
+  lastScanAt: string;
+  createdAt: string;
+};
+
+/** Liste des codes QR ; le 1er (vers l'accueil) est créé automatiquement. */
+export async function listQrCodes(): Promise<AdminQr[]> {
+  const { db } = await requireAdmin();
+  await db.qrcodes.createIndex({ code: 1 }, { unique: true });
+  const first = await db.settings.updateOne(
+    { _id: "seed:qrcodes" },
+    { $setOnInsert: { done: true, updatedAt: new Date() } },
+    { upsert: true },
+  );
+  if (first.upsertedCount && !(await db.qrcodes.countDocuments())) {
+    const now = new Date();
+    await db.qrcodes.insertOne({
+      _id: new ObjectId(),
+      code: "site",
+      label: "Site web SK Design",
+      target: "/",
+      isActive: true,
+      style: DEFAULT_QR_STYLE,
+      scans: 0,
+      createdAt: now,
+      updatedAt: now,
+    });
+  }
+
+  const docs = await db.qrcodes.find().sort({ createdAt: 1 }).toArray();
+  return docs.map((d) => ({
+    id: d._id.toHexString(),
+    code: d.code,
+    label: d.label,
+    target: d.target,
+    isActive: d.isActive,
+    style: { ...DEFAULT_QR_STYLE, ...d.style },
+    scans: d.scans,
+    lastScanAt: d.lastScanAt?.toISOString() ?? "",
+    createdAt: d.createdAt.toISOString(),
+  }));
 }

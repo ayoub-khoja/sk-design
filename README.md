@@ -1,7 +1,15 @@
 # SK Design — Site vitrine & espace admin
 
 Site Next.js de **SK Design** (impression & publicité, Tunisie) avec un espace
-d'administration pour gérer les réalisations.
+d'administration pour gérer les réalisations, la vidéo d'accueil, les logos
+partenaires, les avis clients et les codes QR.
+
+## Codes QR dynamiques
+
+Chaque code QR contient une adresse permanente `https://www.skdesign.tn/q/<code>`
+(le `<code>` est définitif). La route `src/app/q/[code]` redirige vers la
+destination choisie dans `/admin/qr`, modifiable à tout moment sans réimprimer.
+Code inconnu, désactivé ou base injoignable → page d'accueil (jamais d'erreur).
 
 ## Stack
 
@@ -28,7 +36,8 @@ affiche le catalogue par défaut de `src/constants/services.ts`.
 src/
   app/(site)/        pages publiques : accueil, réalisations, pages légales
   app/admin/         espace admin (connexion, réalisations, catégories, compte)
-  app/media/[id]/    photos servies depuis MongoDB
+  app/media/[id]/    photos et vidéos servies depuis MongoDB (requêtes Range)
+  app/q/[code]/      redirection permanente des codes QR
   components/        sections, mise en page, UI, admin
   constants/         textes, catégories, catalogue par défaut, photos
   lib/               accès aux données, MongoDB, session

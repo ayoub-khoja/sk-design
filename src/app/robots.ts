@@ -7,8 +7,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      // Espace admin : jamais indexé.
-      disallow: ["/admin"],
+      // Espace admin et redirections des codes QR : jamais indexés.
+      disallow: ["/admin", "/q/"],
     },
     sitemap: new URL("/sitemap.xml", SITE.url).toString(),
     host: SITE.url,

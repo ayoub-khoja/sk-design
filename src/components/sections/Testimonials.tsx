@@ -1,10 +1,8 @@
-"use client";
-
 import { Star } from "lucide-react";
 import { AnimateIn } from "@/components/ui/AnimateIn";
 import { InkSwoosh } from "@/components/ui/InkSwoosh";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { TESTIMONIALS } from "@/constants/content";
+import { getReviews } from "@/lib/data/content";
 import { ACCENTS } from "@/lib/accents";
 import { cn } from "@/lib/utils";
 
@@ -12,17 +10,25 @@ import { cn } from "@/lib/utils";
 const CORNER = [ACCENTS[3], ACCENTS[0], ACCENTS[2]];
 const AVATAR = [ACCENTS[0], ACCENTS[1], ACCENTS[2]];
 
-function Stars() {
+function Stars({ rating }: { rating: number }) {
   return (
-    <span role="img" className="flex gap-1 text-amber-400" aria-label="5 étoiles sur 5">
+    <span role="img" className="flex gap-1" aria-label={`${rating} étoile${rating > 1 ? "s" : ""} sur 5`}>
       {Array.from({ length: 5 }).map((_, i) => (
-        <Star key={i} aria-hidden className="h-5 w-5 fill-current" />
+        <Star
+          key={i}
+          aria-hidden
+          className={cn("h-5 w-5", i < rating ? "fill-current text-amber-400" : "text-zinc-300")}
+        />
       ))}
     </span>
   );
 }
 
-export function Testimonials() {
+/** Avis clients de l'accueil, gérés dans l'admin (Avis clients). */
+export async function Testimonials() {
+  const reviews = await getReviews();
+  if (reviews.length === 0) return null;
+
   return (
     <section className="relative overflow-hidden bg-[#fbf9f9] py-12 lg:py-16">
       <InkSwoosh className="-right-16 bottom-0 h-44 w-[45%] opacity-70" />
@@ -32,9 +38,16 @@ export function Testimonials() {
           <SectionHeading align="center" eyebrow="Avis clients" title="Ils parlent de leur projet." underline />
         </AnimateIn>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {TESTIMONIALS.map((t, i) => (
-            <AnimateIn key={t.name} delay={0.08 * i} className="h-full">
+        <div
+          className={cn(
+            "mt-10 grid gap-6",
+            reviews.length === 1 && "mx-auto max-w-xl",
+            reviews.length === 2 && "mx-auto max-w-4xl md:grid-cols-2",
+            reviews.length >= 3 && "md:grid-cols-3",
+          )}
+        >
+          {reviews.map((t, i) => (
+            <AnimateIn key={t.id} delay={0.08 * (i % 3)} className="h-full">
               <figure className="relative flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-white p-7 shadow-[0_30px_70px_-40px_rgba(9,9,11,0.35)] ring-1 ring-zinc-100">
                 {/* Coin coloré en haut à gauche */}
                 <span
@@ -45,7 +58,7 @@ export function Testimonials() {
                   &rdquo;
                 </span>
                 <div className="relative mt-3">
-                  <Stars />
+                  <Stars rating={t.rating} />
                 </div>
                 <blockquote className="relative mt-5 flex-1 text-base leading-relaxed text-zinc-700">
                   &ldquo;{t.quote}&rdquo;

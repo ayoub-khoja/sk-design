@@ -9,17 +9,19 @@ export function SubmitButton({
   pendingLabel = "Enregistrement…",
   variant = "dark",
   className,
+  disabled = false,
 }: {
   children: React.ReactNode;
   pendingLabel?: string;
   variant?: "dark" | "red" | "ghost";
   className?: string;
+  disabled?: boolean;
 }) {
   const { pending } = useFormStatus();
   return (
     <button
       type="submit"
-      disabled={pending}
+      disabled={pending || disabled}
       className={cn(
         "inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition disabled:opacity-60",
         variant === "dark" && "bg-zinc-900 text-white hover:bg-zinc-800",

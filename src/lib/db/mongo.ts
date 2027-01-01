@@ -1,5 +1,6 @@
 import "server-only";
 import { MongoClient, ObjectId, type Db } from "mongodb";
+import type { QrStyle } from "@/lib/qr/render";
 import { MONGODB_DB, MONGODB_URI } from "./config";
 
 // Un seul client pour toute l'application. En développement, il est gardé
@@ -94,6 +95,69 @@ export type QuoteDoc = {
   createdAt: Date;
 };
 
+/** Logo du bandeau « Ils nous font confiance ». */
+export type PartnerDoc = {
+  _id: ObjectId;
+  name: string;
+  /** Logo envoyé depuis l'admin (GridFS)… */
+  logoFileId?: ObjectId;
+  /** …ou logo d'origine du site (/clients/…) */
+  logoPath?: string;
+  width: number;
+  height: number;
+  /** Le logo remplit tout le cadre (logos carrés ou photos) */
+  fill: boolean;
+  /** Couleur de fond du cadre (#rrggbb), vide = blanc */
+  bg: string;
+  isVisible: boolean;
+  sortOrder: number;
+  createdAt: Date;
+  updatedAt: Date;
+};
+
+/** Avis client affiché sur l'accueil. */
+export type ReviewDoc = {
+  _id: ObjectId;
+  quote: string;
+  name: string;
+  role: string;
+  /** Note de 1 à 5 étoiles */
+  rating: number;
+  isVisible: boolean;
+  sortOrder: number;
+  createdAt: Date;
+  updatedAt: Date;
+};
+
+/**
+ * Code QR dynamique. Le code imprimé contient toujours la même adresse
+ * (/q/<code>) : `code` ne change jamais, seule la destination est modifiable.
+ */
+export type QrCodeDoc = {
+  _id: ObjectId;
+  code: string;
+  label: string;
+  target: string;
+  isActive: boolean;
+  style: QrStyle;
+  scans: number;
+  lastScanAt?: Date;
+  createdAt: Date;
+  updatedAt: Date;
+};
+
+/** Réglages uniques (vidéo d'accueil, imports initiaux…), clé = _id. */
+export type SettingDoc = {
+  _id: string;
+  videoFileId?: ObjectId;
+  posterFileId?: ObjectId;
+  videoName?: string;
+  videoSize?: number;
+  label?: string;
+  done?: boolean;
+  updatedAt: Date;
+};
+
 export async function collections() {
   const db = await getDb();
   return {
@@ -101,5 +165,9 @@ export async function collections() {
     categories: db.collection<CategoryDoc>("categories"),
     realisations: db.collection<RealisationDoc>("realisations"),
     quotes: db.collection<QuoteDoc>("quotes"),
+    partners: db.collection<PartnerDoc>("partners"),
+    reviews: db.collection<ReviewDoc>("reviews"),
+    qrcodes: db.collection<QrCodeDoc>("qrcodes"),
+    settings: db.collection<SettingDoc>("settings"),
   };
 }
